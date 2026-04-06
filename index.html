@@ -1,0 +1,1277 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Bruno Cordeiro | Perito Forense – Perícia e Investigação</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;700;900&family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,300&family=Rajdhani:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --gold: #C9A84C;
+    --gold-light: #E8C96A;
+    --gold-dark: #8B6914;
+    --black: #050505;
+    --black-soft: #0D0D0D;
+    --black-mid: #141414;
+    --black-card: #1A1A1A;
+    --white: #F5F0E8;
+    --white-dim: #B0A898;
+    --green-leaf: #2D4A2D;
+  }
+
+  *, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    background: var(--black);
+    color: var(--white);
+    font-family: 'Cormorant Garamond', serif;
+    overflow-x: hidden;
+  }
+
+  /* ── GRAIN OVERLAY ── */
+  body::before {
+    content: '';
+    position: fixed;
+    inset: 0;
+    background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)' opacity='0.04'/%3E%3C/svg%3E");
+    pointer-events: none;
+    z-index: 9999;
+    opacity: 0.4;
+  }
+
+  /* ── NAV ── */
+  nav {
+    position: fixed;
+    top: 0; left: 0; right: 0;
+    z-index: 100;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 1.2rem 4rem;
+    background: linear-gradient(180deg, rgba(5,5,5,0.95) 0%, rgba(5,5,5,0) 100%);
+    backdrop-filter: blur(2px);
+    transition: background 0.4s;
+  }
+
+  nav.scrolled {
+    background: rgba(5,5,5,0.97);
+    border-bottom: 1px solid rgba(201,168,76,0.15);
+  }
+
+  .nav-logo {
+    display: flex;
+    align-items: center;
+    gap: 0.8rem;
+  }
+
+  .nav-logo img {
+    height: 52px;
+    width: 52px;
+    object-fit: contain;
+    filter: drop-shadow(0 0 8px rgba(201,168,76,0.4));
+  }
+
+  .nav-logo-text {
+    display: flex;
+    flex-direction: column;
+    line-height: 1;
+  }
+
+  .nav-logo-name {
+    font-family: 'Rajdhani', sans-serif;
+    font-weight: 700;
+    font-size: 1rem;
+    letter-spacing: 0.12em;
+    color: var(--gold);
+  }
+
+  .nav-logo-sub {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 0.7rem;
+    letter-spacing: 0.2em;
+    color: var(--white-dim);
+    text-transform: uppercase;
+  }
+
+  .nav-links {
+    display: flex;
+    gap: 2.5rem;
+    list-style: none;
+  }
+
+  .nav-links a {
+    font-family: 'Rajdhani', sans-serif;
+    font-weight: 500;
+    font-size: 0.85rem;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: var(--white-dim);
+    text-decoration: none;
+    transition: color 0.3s;
+    position: relative;
+  }
+
+  .nav-links a::after {
+    content: '';
+    position: absolute;
+    bottom: -4px; left: 0; right: 0;
+    height: 1px;
+    background: var(--gold);
+    transform: scaleX(0);
+    transition: transform 0.3s;
+    transform-origin: left;
+  }
+
+  .nav-links a:hover { color: var(--gold); }
+  .nav-links a:hover::after { transform: scaleX(1); }
+
+  .nav-cta {
+    font-family: 'Rajdhani', sans-serif;
+    font-weight: 600;
+    font-size: 0.8rem;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: var(--black);
+    background: var(--gold);
+    padding: 0.6rem 1.5rem;
+    text-decoration: none;
+    transition: background 0.3s, transform 0.2s;
+    clip-path: polygon(8px 0%, 100% 0%, calc(100% - 8px) 100%, 0% 100%);
+  }
+
+  .nav-cta:hover {
+    background: var(--gold-light);
+    transform: translateY(-1px);
+  }
+
+  /* ── HERO ── */
+  #hero {
+    min-height: 100vh;
+    position: relative;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    overflow: hidden;
+  }
+
+  .hero-bg {
+    position: absolute;
+    inset: 0;
+    background:
+      radial-gradient(ellipse 80% 60% at 50% 120%, rgba(201,168,76,0.08) 0%, transparent 70%),
+      radial-gradient(ellipse 40% 40% at 20% 30%, rgba(201,168,76,0.04) 0%, transparent 60%),
+      linear-gradient(180deg, #050505 0%, #0a0a0a 50%, #050505 100%);
+  }
+
+  .hero-lines {
+    position: absolute;
+    inset: 0;
+    overflow: hidden;
+    opacity: 0.06;
+  }
+
+  .hero-lines::before {
+    content: '';
+    position: absolute;
+    top: 50%; left: 50%;
+    width: 200vmax; height: 200vmax;
+    border: 1px solid var(--gold);
+    border-radius: 50%;
+    transform: translate(-50%, -50%);
+    animation: pulse-ring 8s ease-in-out infinite;
+  }
+
+  .hero-lines::after {
+    content: '';
+    position: absolute;
+    top: 50%; left: 50%;
+    width: 140vmax; height: 140vmax;
+    border: 1px solid var(--gold);
+    border-radius: 50%;
+    transform: translate(-50%, -50%);
+    animation: pulse-ring 8s ease-in-out 2s infinite;
+  }
+
+  @keyframes pulse-ring {
+    0%, 100% { opacity: 0.3; transform: translate(-50%, -50%) scale(1); }
+    50% { opacity: 0.6; transform: translate(-50%, -50%) scale(1.02); }
+  }
+
+  .hero-content {
+    position: relative;
+    z-index: 2;
+    text-align: center;
+    max-width: 900px;
+    padding: 2rem;
+    animation: fadeUp 1.2s ease both;
+  }
+
+  @keyframes fadeUp {
+    from { opacity: 0; transform: translateY(40px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  .hero-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    font-family: 'Rajdhani', sans-serif;
+    font-size: 0.75rem;
+    letter-spacing: 0.3em;
+    text-transform: uppercase;
+    color: var(--gold);
+    border: 1px solid rgba(201,168,76,0.3);
+    padding: 0.4rem 1.2rem;
+    margin-bottom: 2rem;
+    animation: fadeUp 1.2s 0.2s ease both;
+  }
+
+  .hero-badge span { color: var(--white-dim); }
+
+  .hero-logo {
+    width: 160px;
+    height: 160px;
+    object-fit: contain;
+    margin: 0 auto 2rem;
+    display: block;
+    filter: drop-shadow(0 0 30px rgba(201,168,76,0.35)) drop-shadow(0 0 60px rgba(201,168,76,0.15));
+    animation: fadeUp 1.2s 0.1s ease both, float 6s ease-in-out infinite;
+  }
+
+  @keyframes float {
+    0%, 100% { transform: translateY(0); }
+    50% { transform: translateY(-10px); }
+  }
+
+  .hero-eyebrow {
+    font-family: 'Rajdhani', sans-serif;
+    font-size: 0.75rem;
+    letter-spacing: 0.4em;
+    text-transform: uppercase;
+    color: var(--gold);
+    margin-bottom: 1rem;
+    animation: fadeUp 1.2s 0.3s ease both;
+  }
+
+  .hero-title {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(3rem, 7vw, 5.5rem);
+    font-weight: 900;
+    line-height: 1;
+    color: var(--white);
+    margin-bottom: 0.5rem;
+    animation: fadeUp 1.2s 0.4s ease both;
+  }
+
+  .hero-title em {
+    font-style: italic;
+    color: var(--gold);
+  }
+
+  .hero-subtitle {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: clamp(1rem, 2.5vw, 1.4rem);
+    font-weight: 300;
+    font-style: italic;
+    color: var(--white-dim);
+    margin-bottom: 2.5rem;
+    letter-spacing: 0.05em;
+    animation: fadeUp 1.2s 0.5s ease both;
+  }
+
+  .hero-tagline {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 1.25rem;
+    font-style: italic;
+    color: var(--gold-light);
+    margin-bottom: 2.5rem;
+    animation: fadeUp 1.2s 0.55s ease both;
+  }
+
+  .hero-icons {
+    font-size: 1.8rem;
+    margin-bottom: 0.5rem;
+    animation: fadeUp 1.2s 0.6s ease both;
+  }
+
+  .hero-lei {
+    font-family: 'Rajdhani', sans-serif;
+    font-size: 0.7rem;
+    letter-spacing: 0.25em;
+    color: var(--white-dim);
+    margin-bottom: 3rem;
+    animation: fadeUp 1.2s 0.65s ease both;
+  }
+
+  .hero-ctas {
+    display: flex;
+    gap: 1rem;
+    justify-content: center;
+    flex-wrap: wrap;
+    animation: fadeUp 1.2s 0.7s ease both;
+  }
+
+  .btn-primary {
+    font-family: 'Rajdhani', sans-serif;
+    font-weight: 700;
+    font-size: 0.85rem;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: var(--black);
+    background: var(--gold);
+    padding: 1rem 2.5rem;
+    text-decoration: none;
+    display: inline-block;
+    transition: all 0.3s;
+    clip-path: polygon(12px 0%, 100% 0%, calc(100% - 12px) 100%, 0% 100%);
+    position: relative;
+    overflow: hidden;
+  }
+
+  .btn-primary::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: var(--gold-light);
+    transform: scaleX(0);
+    transform-origin: left;
+    transition: transform 0.3s;
+  }
+
+  .btn-primary:hover::before { transform: scaleX(1); }
+  .btn-primary span { position: relative; z-index: 1; }
+
+  .btn-secondary {
+    font-family: 'Rajdhani', sans-serif;
+    font-weight: 600;
+    font-size: 0.85rem;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: var(--gold);
+    border: 1px solid rgba(201,168,76,0.5);
+    padding: 1rem 2.5rem;
+    text-decoration: none;
+    display: inline-block;
+    transition: all 0.3s;
+    clip-path: polygon(12px 0%, 100% 0%, calc(100% - 12px) 100%, 0% 100%);
+  }
+
+  .btn-secondary:hover {
+    background: rgba(201,168,76,0.08);
+    border-color: var(--gold);
+  }
+
+  .hero-scroll {
+    position: absolute;
+    bottom: 2rem;
+    left: 50%;
+    transform: translateX(-50%);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 0.5rem;
+    animation: fadeUp 1.2s 1s ease both;
+  }
+
+  .hero-scroll span {
+    font-family: 'Rajdhani', sans-serif;
+    font-size: 0.65rem;
+    letter-spacing: 0.3em;
+    text-transform: uppercase;
+    color: var(--white-dim);
+  }
+
+  .scroll-line {
+    width: 1px;
+    height: 48px;
+    background: linear-gradient(180deg, var(--gold) 0%, transparent 100%);
+    animation: scrollLine 2s ease-in-out infinite;
+  }
+
+  @keyframes scrollLine {
+    0% { transform: scaleY(0); transform-origin: top; }
+    50% { transform: scaleY(1); transform-origin: top; }
+    51% { transform: scaleY(1); transform-origin: bottom; }
+    100% { transform: scaleY(0); transform-origin: bottom; }
+  }
+
+  /* ── SECTION BASE ── */
+  section { position: relative; }
+
+  .section-inner {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 6rem 2rem;
+  }
+
+  .section-label {
+    font-family: 'Rajdhani', sans-serif;
+    font-size: 0.7rem;
+    letter-spacing: 0.4em;
+    text-transform: uppercase;
+    color: var(--gold);
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+    margin-bottom: 1rem;
+  }
+
+  .section-label::after {
+    content: '';
+    flex: 1;
+    max-width: 60px;
+    height: 1px;
+    background: var(--gold);
+    opacity: 0.4;
+  }
+
+  .section-title {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(2rem, 4vw, 3.2rem);
+    font-weight: 700;
+    line-height: 1.1;
+    margin-bottom: 1.5rem;
+  }
+
+  .section-title em { color: var(--gold); font-style: italic; }
+
+  /* ── DIVIDER ── */
+  .divider {
+    display: flex;
+    align-items: center;
+    gap: 1.5rem;
+    margin: 0 auto 5rem;
+    max-width: 1200px;
+    padding: 0 2rem;
+  }
+
+  .divider-line { flex: 1; height: 1px; background: linear-gradient(90deg, transparent, rgba(201,168,76,0.3), transparent); }
+  .divider-icon { color: var(--gold); font-size: 1.2rem; }
+
+  /* ── SPECIALTIES ── */
+  #especialidades { background: var(--black-soft); }
+
+  .specialties-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+    gap: 1.5px;
+    margin-top: 3rem;
+    background: rgba(201,168,76,0.1);
+  }
+
+  .specialty-card {
+    background: var(--black-card);
+    padding: 2.5rem 2rem;
+    position: relative;
+    overflow: hidden;
+    transition: transform 0.3s;
+  }
+
+  .specialty-card::before {
+    content: '';
+    position: absolute;
+    top: 0; left: 0;
+    width: 3px; height: 0;
+    background: var(--gold);
+    transition: height 0.4s;
+  }
+
+  .specialty-card:hover { transform: translateY(-4px); }
+  .specialty-card:hover::before { height: 100%; }
+
+  .specialty-icon {
+    font-size: 2.5rem;
+    margin-bottom: 1rem;
+    display: block;
+  }
+
+  .specialty-name {
+    font-family: 'Rajdhani', sans-serif;
+    font-weight: 700;
+    font-size: 1.1rem;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--gold);
+    margin-bottom: 0.75rem;
+  }
+
+  .specialty-desc {
+    font-size: 1rem;
+    font-weight: 300;
+    line-height: 1.7;
+    color: var(--white-dim);
+  }
+
+  /* ── SOBRE ── */
+  #sobre { background: var(--black); }
+
+  .sobre-layout {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 5rem;
+    align-items: center;
+  }
+
+  .sobre-visual {
+    position: relative;
+  }
+
+  .sobre-logo-wrap {
+    position: relative;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+
+  .sobre-logo-wrap::before {
+    content: '';
+    position: absolute;
+    inset: -20px;
+    border: 1px solid rgba(201,168,76,0.15);
+    clip-path: polygon(20px 0%, 100% 0%, calc(100% - 20px) 100%, 0% 100%);
+  }
+
+  .sobre-logo-wrap::after {
+    content: '';
+    position: absolute;
+    inset: -40px;
+    border: 1px solid rgba(201,168,76,0.07);
+    clip-path: polygon(30px 0%, 100% 0%, calc(100% - 30px) 100%, 0% 100%);
+  }
+
+  .sobre-logo {
+    width: 280px;
+    height: 280px;
+    object-fit: contain;
+    filter: drop-shadow(0 0 40px rgba(201,168,76,0.3));
+    position: relative;
+    z-index: 1;
+  }
+
+  .sobre-stats {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 1rem;
+    margin-top: 3rem;
+  }
+
+  .stat-box {
+    border: 1px solid rgba(201,168,76,0.2);
+    padding: 1.2rem;
+    text-align: center;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .stat-box::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(135deg, rgba(201,168,76,0.04), transparent);
+  }
+
+  .stat-num {
+    font-family: 'Playfair Display', serif;
+    font-size: 2rem;
+    font-weight: 900;
+    color: var(--gold);
+    display: block;
+  }
+
+  .stat-label {
+    font-family: 'Rajdhani', sans-serif;
+    font-size: 0.7rem;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: var(--white-dim);
+  }
+
+  .sobre-text p {
+    font-size: 1.15rem;
+    font-weight: 300;
+    line-height: 1.9;
+    color: var(--white-dim);
+    margin-bottom: 1.5rem;
+  }
+
+  .sobre-text p strong {
+    color: var(--gold);
+    font-weight: 600;
+  }
+
+  .sobre-lei-tag {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    font-family: 'Rajdhani', sans-serif;
+    font-size: 0.75rem;
+    letter-spacing: 0.2em;
+    color: var(--gold);
+    border: 1px solid rgba(201,168,76,0.3);
+    padding: 0.5rem 1rem;
+    margin-top: 1rem;
+  }
+
+  /* ── FORMAÇÕES ── */
+  #formacoes { background: var(--black-soft); }
+
+  .formacoes-list {
+    margin-top: 3rem;
+    display: flex;
+    flex-direction: column;
+    gap: 0;
+  }
+
+  .formacao-item {
+    display: grid;
+    grid-template-columns: 80px 1fr;
+    gap: 2rem;
+    padding: 2rem 0;
+    border-bottom: 1px solid rgba(201,168,76,0.1);
+    position: relative;
+    transition: all 0.3s;
+  }
+
+  .formacao-item:hover { padding-left: 1rem; }
+
+  .formacao-item::before {
+    content: '';
+    position: absolute;
+    left: 0; top: 0; bottom: 0;
+    width: 0;
+    background: rgba(201,168,76,0.04);
+    transition: width 0.3s;
+  }
+
+  .formacao-item:hover::before { width: 100%; }
+
+  .formacao-year {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.4rem;
+    font-weight: 700;
+    color: var(--gold-dark);
+    line-height: 1;
+    padding-top: 0.3rem;
+  }
+
+  .formacao-content {}
+
+  .formacao-title {
+    font-family: 'Rajdhani', sans-serif;
+    font-weight: 600;
+    font-size: 1rem;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--white);
+    margin-bottom: 0.3rem;
+  }
+
+  .formacao-inst {
+    font-size: 0.95rem;
+    font-style: italic;
+    color: var(--gold);
+    margin-bottom: 0.3rem;
+  }
+
+  .formacao-desc {
+    font-size: 0.95rem;
+    font-weight: 300;
+    color: var(--white-dim);
+    line-height: 1.6;
+  }
+
+  /* ── CTA BAND ── */
+  #orcamento {
+    background: linear-gradient(135deg, var(--black-mid) 0%, #0f0f0f 50%, var(--black-mid) 100%);
+    border-top: 1px solid rgba(201,168,76,0.15);
+    border-bottom: 1px solid rgba(201,168,76,0.15);
+    overflow: hidden;
+    position: relative;
+  }
+
+  #orcamento::before {
+    content: '⚖';
+    position: absolute;
+    font-size: 25vw;
+    color: rgba(201,168,76,0.025);
+    top: 50%; left: 50%;
+    transform: translate(-50%, -50%);
+    line-height: 1;
+    pointer-events: none;
+  }
+
+  .cta-band {
+    text-align: center;
+    padding: 6rem 2rem;
+    max-width: 700px;
+    margin: 0 auto;
+    position: relative;
+  }
+
+  .cta-band .section-label { justify-content: center; }
+  .cta-band .section-label::after { display: none; }
+  .cta-band .section-label::before {
+    content: '';
+    flex: 1;
+    max-width: 60px;
+    height: 1px;
+    background: var(--gold);
+    opacity: 0.4;
+  }
+
+  .cta-band .section-title { text-align: center; }
+
+  .cta-band p {
+    font-size: 1.15rem;
+    font-weight: 300;
+    font-style: italic;
+    color: var(--white-dim);
+    margin-bottom: 2.5rem;
+    line-height: 1.8;
+  }
+
+  .cta-band .btn-primary { font-size: 1rem; padding: 1.2rem 3rem; }
+
+  /* ── CONTATO ── */
+  #contato { background: var(--black); }
+
+  .contato-layout {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 5rem;
+    align-items: start;
+  }
+
+  .contact-item {
+    display: flex;
+    align-items: flex-start;
+    gap: 1.2rem;
+    margin-bottom: 2rem;
+    padding: 1.5rem;
+    border: 1px solid rgba(201,168,76,0.1);
+    transition: border-color 0.3s;
+  }
+
+  .contact-item:hover { border-color: rgba(201,168,76,0.3); }
+
+  .contact-icon {
+    font-size: 1.5rem;
+    flex-shrink: 0;
+    margin-top: 0.1rem;
+  }
+
+  .contact-label {
+    font-family: 'Rajdhani', sans-serif;
+    font-size: 0.7rem;
+    letter-spacing: 0.3em;
+    text-transform: uppercase;
+    color: var(--gold);
+    margin-bottom: 0.3rem;
+  }
+
+  .contact-value {
+    font-size: 1.1rem;
+    font-weight: 300;
+    color: var(--white);
+  }
+
+  .contact-value a {
+    color: inherit;
+    text-decoration: none;
+    transition: color 0.3s;
+  }
+
+  .contact-value a:hover { color: var(--gold); }
+
+  .contact-form {
+    display: flex;
+    flex-direction: column;
+    gap: 1rem;
+  }
+
+  .form-row {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 1rem;
+  }
+
+  .form-field {
+    display: flex;
+    flex-direction: column;
+    gap: 0.4rem;
+  }
+
+  .form-field label {
+    font-family: 'Rajdhani', sans-serif;
+    font-size: 0.7rem;
+    letter-spacing: 0.25em;
+    text-transform: uppercase;
+    color: var(--gold);
+  }
+
+  .form-field input,
+  .form-field select,
+  .form-field textarea {
+    background: rgba(201,168,76,0.04);
+    border: 1px solid rgba(201,168,76,0.2);
+    color: var(--white);
+    padding: 0.8rem 1rem;
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 1rem;
+    outline: none;
+    transition: border-color 0.3s;
+    resize: vertical;
+  }
+
+  .form-field input:focus,
+  .form-field select:focus,
+  .form-field textarea:focus {
+    border-color: var(--gold);
+  }
+
+  .form-field input::placeholder,
+  .form-field textarea::placeholder { color: var(--white-dim); opacity: 0.5; }
+
+  .form-field select option { background: var(--black-card); }
+
+  .form-submit {
+    font-family: 'Rajdhani', sans-serif;
+    font-weight: 700;
+    font-size: 0.85rem;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: var(--black);
+    background: var(--gold);
+    border: none;
+    padding: 1rem 2rem;
+    cursor: pointer;
+    transition: all 0.3s;
+    clip-path: polygon(12px 0%, 100% 0%, calc(100% - 12px) 100%, 0% 100%);
+    width: 100%;
+  }
+
+  .form-submit:hover { background: var(--gold-light); transform: translateY(-2px); }
+
+  /* ── FOOTER ── */
+  footer {
+    background: #030303;
+    border-top: 1px solid rgba(201,168,76,0.1);
+    padding: 2.5rem;
+    text-align: center;
+  }
+
+  .footer-logo {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.8rem;
+    margin-bottom: 1rem;
+  }
+
+  .footer-logo img { height: 40px; filter: drop-shadow(0 0 6px rgba(201,168,76,0.3)); }
+
+  .footer-copy {
+    font-family: 'Rajdhani', sans-serif;
+    font-size: 0.7rem;
+    letter-spacing: 0.2em;
+    color: var(--white-dim);
+    opacity: 0.5;
+  }
+
+  .footer-lei {
+    font-family: 'Rajdhani', sans-serif;
+    font-size: 0.65rem;
+    letter-spacing: 0.15em;
+    color: var(--gold);
+    opacity: 0.4;
+    margin-top: 0.3rem;
+  }
+
+  /* ── WHATSAPP BTN ── */
+  .whatsapp-float {
+    position: fixed;
+    bottom: 2rem;
+    right: 2rem;
+    z-index: 200;
+    width: 56px; height: 56px;
+    background: #25D366;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    box-shadow: 0 4px 20px rgba(37,211,102,0.4);
+    text-decoration: none;
+    transition: transform 0.3s, box-shadow 0.3s;
+    animation: waPulse 3s ease-in-out infinite;
+  }
+
+  @keyframes waPulse {
+    0%, 100% { box-shadow: 0 4px 20px rgba(37,211,102,0.4); }
+    50% { box-shadow: 0 4px 32px rgba(37,211,102,0.65); }
+  }
+
+  .whatsapp-float:hover { transform: scale(1.1); }
+
+  .whatsapp-float svg { width: 28px; height: 28px; fill: white; }
+
+  /* ── MOBILE ── */
+  @media (max-width: 768px) {
+    nav { padding: 1rem 1.5rem; }
+    .nav-links { display: none; }
+
+    .sobre-layout,
+    .contato-layout { grid-template-columns: 1fr; gap: 3rem; }
+
+    .sobre-logo { width: 200px; height: 200px; }
+
+    .form-row { grid-template-columns: 1fr; }
+
+    .hero-ctas { flex-direction: column; align-items: center; }
+  }
+
+  /* ── SCROLL REVEAL ── */
+  .reveal {
+    opacity: 0;
+    transform: translateY(30px);
+    transition: opacity 0.7s ease, transform 0.7s ease;
+  }
+
+  .reveal.visible {
+    opacity: 1;
+    transform: none;
+  }
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav id="navbar">
+  <div class="nav-logo">
+    <img src="logo.jpg" alt="Bruno Cordeiro Perito" onerror="this.style.display='none'">
+    <div class="nav-logo-text">
+      <span class="nav-logo-name">Bruno Cordeiro</span>
+      <span class="nav-logo-sub">Perito Forense · PE</span>
+    </div>
+  </div>
+  <ul class="nav-links">
+    <li><a href="#especialidades">Especialidades</a></li>
+    <li><a href="#sobre">Sobre</a></li>
+    <li><a href="#formacoes">Formação</a></li>
+    <li><a href="#contato">Contato</a></li>
+  </ul>
+  <a href="https://wa.me/5581981682143?text=Ol%C3%A1%2C+gostaria+de+solicitar+um+or%C3%A7amento." class="nav-cta" target="_blank"><span>Solicitar Orçamento</span></a>
+</nav>
+
+<!-- HERO -->
+<section id="hero">
+  <div class="hero-bg"></div>
+  <div class="hero-lines"></div>
+  <div class="hero-content">
+    <img src="logo.jpg" alt="Brasão Bruno Cordeiro" class="hero-logo" onerror="this.style.display='none'">
+    <div class="hero-eyebrow">Perícia e Investigação · Pernambuco</div>
+    <h1 class="hero-title">Bruno <em>Cordeiro</em></h1>
+    <p class="hero-subtitle">Perito Forense | Perícia Técnica nas Áreas Civil e Criminal</p>
+    <p class="hero-tagline">Transformando evidências em justiça.</p>
+    <div class="hero-icons">🔎&nbsp;&nbsp;🔬&nbsp;&nbsp;⚖️&nbsp;&nbsp;🧠</div>
+    <p class="hero-lei">Atuação nos termos da Lei 13.105/2015 – CPC</p>
+    <div class="hero-ctas">
+      <a href="https://wa.me/5581981682143?text=Ol%C3%A1%2C+gostaria+de+solicitar+um+or%C3%A7amento." class="btn-primary" target="_blank"><span>Solicitar Orçamento</span></a>
+      <a href="#sobre" class="btn-secondary">Conhecer o Perito</a>
+    </div>
+  </div>
+  <div class="hero-scroll">
+    <span>Rolar</span>
+    <div class="scroll-line"></div>
+  </div>
+</section>
+
+<!-- ESPECIALIDADES -->
+<section id="especialidades">
+  <div class="section-inner">
+    <div class="section-label reveal">Áreas de Atuação</div>
+    <h2 class="section-title reveal">Especialidades <em>Técnicas</em></h2>
+    <p class="reveal" style="color:var(--white-dim);font-size:1.1rem;font-weight:300;max-width:560px;line-height:1.8;">
+      Atuação especializada nas esferas civil e criminal, com rigor técnico e embasamento científico em cada laudo produzido.
+    </p>
+    <div class="specialties-grid reveal">
+      <div class="specialty-card">
+        <span class="specialty-icon">🔬</span>
+        <div class="specialty-name">Perícia Criminal</div>
+        <p class="specialty-desc">Exame e análise de locais, vestígios e evidências em ocorrências criminais, com produção de laudos técnicos detalhados para subsidiar inquéritos e processos judiciais.</p>
+      </div>
+      <div class="specialty-card">
+        <span class="specialty-icon">🚗</span>
+        <div class="specialty-name">Acidentes de Trânsito</div>
+        <p class="specialty-desc">Reconstrução técnica de acidentes de trânsito, análise de dinâmica, pontos de impacto, velocidade estimada e determinação de responsabilidade com base em metodologia científica.</p>
+      </div>
+      <div class="specialty-card">
+        <span class="specialty-icon">✍️</span>
+        <div class="specialty-name">Perícia Grafotécnica</div>
+        <p class="specialty-desc">Exame científico de escritas e assinaturas para autenticação ou identificação de falsificação, comparação de grafias e análise de pressão e traçado.</p>
+      </div>
+      <div class="specialty-card">
+        <span class="specialty-icon">📄</span>
+        <div class="specialty-name">Documentoscopia</div>
+        <p class="specialty-desc">Análise técnica de documentos para identificação de adulterações, rasuras, substituições e falsificações, com uso de métodos ópticos, químicos e físicos.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="divider reveal">
+  <div class="divider-line"></div>
+  <div class="divider-icon">⚖️</div>
+  <div class="divider-line"></div>
+</div>
+
+<!-- SOBRE -->
+<section id="sobre">
+  <div class="section-inner">
+    <div class="sobre-layout">
+      <div class="sobre-visual reveal">
+        <div class="sobre-logo-wrap">
+          <img src="logo.jpg" alt="Brasão Bruno Cordeiro" class="sobre-logo" onerror="this.style.display='none'">
+        </div>
+        <div class="sobre-stats">
+          <div class="stat-box">
+            <span class="stat-num">+10</span>
+            <span class="stat-label">Anos de Atuação</span>
+          </div>
+          <div class="stat-box">
+            <span class="stat-num">4</span>
+            <span class="stat-label">Especialidades</span>
+          </div>
+          <div class="stat-box">
+            <span class="stat-num">PE</span>
+            <span class="stat-label">Pernambuco</span>
+          </div>
+          <div class="stat-box">
+            <span class="stat-num">100%</span>
+            <span class="stat-label">Técnico</span>
+          </div>
+        </div>
+      </div>
+      <div class="sobre-text reveal">
+        <div class="section-label">Sobre o Perito</div>
+        <h2 class="section-title">Uma trajetória dedicada à <em>Justiça</em></h2>
+        <p>
+          Bruno Cordeiro é um <strong>perito forense</strong> com sólida trajetória nas áreas de perícia criminal e cível, atuando em Pernambuco com comprometimento ético e rigor científico em cada caso assumido.
+        </p>
+        <p>
+          Especializado em <strong>Perícia Criminal, Acidentes de Trânsito, Perícia Grafotécnica e Documentoscopia</strong>, Bruno combina formação técnica especializada com experiência prática acumulada ao longo de anos de atuação no campo pericial.
+        </p>
+        <p>
+          Sua atuação é fundamentada nos preceitos do <strong>Código de Processo Civil (Lei 13.105/2015)</strong>, garantindo laudos tecnicamente sólidos, juridicamente adequados e que realmente fazem a diferença nos processos em que atua.
+        </p>
+        <p>
+          Cada laudo é produzido com total <strong>independência, imparcialidade e fundamentação técnica</strong>, tendo como objetivo central transformar evidências em justiça.
+        </p>
+        <div class="sobre-lei-tag">
+          ⚖️ &nbsp; Atuação conforme Lei 13.105/2015 – CPC
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FORMAÇÕES -->
+<section id="formacoes">
+  <div class="section-inner">
+    <div class="section-label reveal">Formação Acadêmica & Profissional</div>
+    <h2 class="section-title reveal">Base <em>Técnica</em> e Científica</h2>
+    <div class="formacoes-list">
+      <div class="formacao-item reveal">
+        <div class="formacao-year">🎓</div>
+        <div class="formacao-content">
+          <div class="formacao-title">Pós-Graduação em Perícia Criminal</div>
+          <div class="formacao-inst">Instituição de Ensino Superior – Pernambuco</div>
+          <div class="formacao-desc">Especialização voltada para a prática pericial criminal, abrangendo análise de vestígios, metodologia científica e produção de laudos para o sistema judicial.</div>
+        </div>
+      </div>
+      <div class="formacao-item reveal">
+        <div class="formacao-year">🎓</div>
+        <div class="formacao-content">
+          <div class="formacao-title">Especialização em Documentoscopia & Grafotécnica</div>
+          <div class="formacao-inst">Curso de Especialização Técnica</div>
+          <div class="formacao-desc">Formação específica em análise de documentos, autenticação de assinaturas, identificação de falsificações e exame pericial de escritas.</div>
+        </div>
+      </div>
+      <div class="formacao-item reveal">
+        <div class="formacao-year">🚦</div>
+        <div class="formacao-content">
+          <div class="formacao-title">Formação em Perícia de Acidentes de Trânsito</div>
+          <div class="formacao-inst">Capacitação Técnica</div>
+          <div class="formacao-desc">Metodologia de reconstrução de acidentes, física aplicada ao trânsito, análise de marcas de frenagem, impacto e determinação de responsabilidade.</div>
+        </div>
+      </div>
+      <div class="formacao-item reveal">
+        <div class="formacao-year">⚖️</div>
+        <div class="formacao-content">
+          <div class="formacao-title">Perito Judicial – Lei 13.105/2015</div>
+          <div class="formacao-inst">Código de Processo Civil</div>
+          <div class="formacao-desc">Atuação como perito nas esferas judicial e extrajudicial, conforme as disposições do Código de Processo Civil, com credenciamento e registro profissional ativo.</div>
+        </div>
+      </div>
+    </div>
+    <p class="reveal" style="margin-top:1.5rem;font-size:0.9rem;font-style:italic;color:var(--white-dim);opacity:0.6;">
+      * Informações detalhadas de formação serão inseridas conforme dados fornecidos pelo cliente.
+    </p>
+  </div>
+</section>
+
+<!-- CTA BAND -->
+<section id="orcamento">
+  <div class="cta-band">
+    <div class="section-label reveal">Fale Conosco</div>
+    <h2 class="section-title reveal">Precisa de um laudo <em>pericial</em>?</h2>
+    <p class="reveal">
+      Entre em contato agora mesmo para solicitar um orçamento. Atendo casos nas esferas civil e criminal em Pernambuco, com agilidade e total rigor técnico.
+    </p>
+    <a href="https://wa.me/5581981682143?text=Ol%C3%A1+Bruno%2C+gostaria+de+solicitar+um+or%C3%A7amento+de+per%C3%ADcia." class="btn-primary reveal" target="_blank">
+      <span>📲 &nbsp; Solicitar Orçamento via WhatsApp</span>
+    </a>
+  </div>
+</section>
+
+<!-- CONTATO -->
+<section id="contato">
+  <div class="section-inner">
+    <div class="contato-layout">
+      <div>
+        <div class="section-label reveal">Contato</div>
+        <h2 class="section-title reveal">Vamos <em>conversar</em></h2>
+        <p class="reveal" style="color:var(--white-dim);font-size:1.05rem;font-weight:300;line-height:1.8;margin-bottom:2rem;">
+          Atendimento especializado para pessoas físicas, jurídicas, advogados e tribunais. Respondo com rapidez e discrição.
+        </p>
+        <div class="contact-item reveal">
+          <div class="contact-icon">📱</div>
+          <div>
+            <div class="contact-label">WhatsApp / Telefone</div>
+            <div class="contact-value">
+              <a href="https://wa.me/5581981682143" target="_blank">(81) 98168-2143</a>
+            </div>
+          </div>
+        </div>
+        <div class="contact-item reveal">
+          <div class="contact-icon">✉️</div>
+          <div>
+            <div class="contact-label">E-mail</div>
+            <div class="contact-value">
+              <a href="mailto:brunoperitotj07@gmail.com">brunoperitotj07@gmail.com</a>
+            </div>
+          </div>
+        </div>
+        <div class="contact-item reveal">
+          <div class="contact-icon">📍</div>
+          <div>
+            <div class="contact-label">Localização</div>
+            <div class="contact-value">Pernambuco – PE, Brasil</div>
+          </div>
+        </div>
+        <div class="contact-item reveal">
+          <div class="contact-icon">⚖️</div>
+          <div>
+            <div class="contact-label">Atuação</div>
+            <div class="contact-value">Esferas Civil e Criminal</div>
+          </div>
+        </div>
+      </div>
+      <div>
+        <div class="section-label reveal">Formulário</div>
+        <h3 class="reveal" style="font-family:'Playfair Display',serif;font-size:1.6rem;margin-bottom:1.5rem;">Envie sua <em style="color:var(--gold)">mensagem</em></h3>
+        <div class="contact-form reveal">
+          <div class="form-row">
+            <div class="form-field">
+              <label>Nome completo</label>
+              <input type="text" placeholder="Seu nome">
+            </div>
+            <div class="form-field">
+              <label>Telefone</label>
+              <input type="tel" placeholder="(XX) XXXXX-XXXX">
+            </div>
+          </div>
+          <div class="form-field">
+            <label>E-mail</label>
+            <input type="email" placeholder="seu@email.com">
+          </div>
+          <div class="form-field">
+            <label>Tipo de Perícia</label>
+            <select>
+              <option value="">Selecione a especialidade...</option>
+              <option>Perícia Criminal</option>
+              <option>Acidente de Trânsito</option>
+              <option>Perícia Grafotécnica</option>
+              <option>Documentoscopia</option>
+              <option>Outro / Não sei</option>
+            </select>
+          </div>
+          <div class="form-field">
+            <label>Mensagem</label>
+            <textarea rows="4" placeholder="Descreva brevemente seu caso ou dúvida..."></textarea>
+          </div>
+          <button class="form-submit" onclick="submitForm()">
+            Enviar Mensagem via WhatsApp
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-logo">
+    <img src="logo.jpg" alt="Bruno Cordeiro" onerror="this.style.display='none'">
+    <span style="font-family:'Rajdhani',sans-serif;font-weight:700;letter-spacing:0.15em;color:var(--gold)">BRUNO CORDEIRO</span>
+  </div>
+  <div class="footer-copy">© 2026 Bruno Cordeiro Perícia Forense – Todos os direitos reservados</div>
+  <div class="footer-lei">Atuação nos termos da Lei 13.105/2015 · Pernambuco · PE</div>
+</footer>
+
+<!-- WHATSAPP FLOAT -->
+<a href="https://wa.me/5581981682143?text=Ol%C3%A1+Bruno%2C+gostaria+de+solicitar+um+or%C3%A7amento." class="whatsapp-float" target="_blank" title="Falar no WhatsApp">
+  <svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+    <path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/>
+  </svg>
+</a>
+
+<script>
+  // Nav scroll effect
+  const navbar = document.getElementById('navbar');
+  window.addEventListener('scroll', () => {
+    navbar.classList.toggle('scrolled', window.scrollY > 60);
+  });
+
+  // Reveal on scroll
+  const reveals = document.querySelectorAll('.reveal');
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach((entry, i) => {
+      if (entry.isIntersecting) {
+        setTimeout(() => entry.target.classList.add('visible'), i * 80);
+        observer.unobserve(entry.target);
+      }
+    });
+  }, { threshold: 0.1 });
+  reveals.forEach(el => observer.observe(el));
+
+  // Form submit → WhatsApp
+  function submitForm() {
+    const name = document.querySelector('input[placeholder="Seu nome"]').value;
+    const phone = document.querySelector('input[type="tel"]').value;
+    const email = document.querySelector('input[type="email"]').value;
+    const type = document.querySelector('select').value;
+    const msg = document.querySelector('textarea').value;
+
+    if (!name || !phone) {
+      alert('Por favor, preencha seu nome e telefone.');
+      return;
+    }
+
+    const text = `Olá Bruno! Meu nome é ${name}.\n📱 Telefone: ${phone}\n📧 E-mail: ${email || 'Não informado'}\n⚖️ Tipo de Perícia: ${type || 'Não especificado'}\n\n${msg || 'Gostaria de mais informações sobre seus serviços.'}`;
+    window.open(`https://wa.me/5581981682143?text=${encodeURIComponent(text)}`, '_blank');
+  }
+</script>
+</body>
+</html>
